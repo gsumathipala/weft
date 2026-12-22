@@ -1,0 +1,68 @@
+.TH WEFT 1 "December 2026" "Weft 1.0.0" "User Commands"
+.SH NAME
+weft \- visual studio for Nextflow DSL2 bioinformatics pipelines
+.SH SYNOPSIS
+.B weft
+.RI [ project.weft | pipeline/main.nf ]
+.br
+.B weft \-\-manual \fR|\fB \-\-tutorial
+.br
+.B weft \-\-export
+.I project.weft outdir
+.br
+.B weft \-\-validate
+.I project.weft
+.br
+.B weft \-\-import
+.I main.nf project.weft
+.br
+.B weft \-\-example
+.I name project.weft
+.br
+.B weft \-\-list\-examples \fR|\fB \-\-docs \fR|\fB \-\-version
+.SH DESCRIPTION
+Weft lets you build Nextflow DSL2 pipelines by drawing them as graphs. It
+generates a standard nf-core-style pipeline (main.nf, modules, subworkflows,
+configuration, parameter schema, test profile and nf-test file), checks it
+with its own validator and with \fBnextflow lint\fR, stub-tests it, runs it
+and shows live task progress on each node. The optional AI helper only talks
+to a model endpoint on this computer or the local network.
+.PP
+With no options, or with a file, Weft opens its main window.
+.SH OPTIONS
+.TP
+.B \-\-manual
+Open the user manual (also Help > User manual, F1).
+.TP
+.B \-\-tutorial
+Open the tutorial, which builds a bacterial genome pipeline from scratch.
+.TP
+.B \-\-docs
+Print the folder holding the manual and tutorial as Markdown files.
+.TP
+.BI \-\-export " project outdir"
+Generate the pipeline without opening a window.
+.TP
+.BI \-\-validate " project"
+Print problems; exit status 1 if any is an error.
+.TP
+.BI \-\-import " main.nf project"
+Convert an existing Nextflow pipeline into a Weft project.
+.TP
+.BI \-\-example " name project"
+Write one of the bundled example projects; \fB\-\-list\-examples\fR lists them.
+.TP
+.B \-\-version
+Print the version.
+.SH FILES
+.TP
+.I ~/.config/weft/weft.conf
+Settings.
+.TP
+.I /usr/share/doc/weft/
+README, user manual and tutorial (Markdown).
+.SH REQUIREMENTS
+Nextflow (not packaged by Ubuntu; see https://www.nextflow.io) with Java 17
+or later. Docker, Podman, Singularity/Apptainer or Conda for real runs.
+.SH EXIT STATUS
+0 on success, 1 when validation finds errors, 2 for bad arguments or missing files.
