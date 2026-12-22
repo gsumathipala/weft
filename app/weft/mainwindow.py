@@ -9,7 +9,7 @@ import shutil
 from PySide6.QtCore import QByteArray, QPointF, QProcess, QSettings, Qt, QTimer, QUrl
 from PySide6.QtGui import QAction, QDesktopServices, QGuiApplication, QKeySequence
 from PySide6.QtWidgets import (QApplication, QDockWidget, QFileDialog, QInputDialog, QLabel, QMainWindow, QMenu,
-                               QMessageBox, QTabWidget, QToolBar)
+                               QMessageBox, QTabBar, QTabWidget, QToolBar)
 
 from . import __version__, actions, codegen, library
 from .assistant import Assistant
@@ -441,6 +441,7 @@ class MainWindow(QMainWindow):
         if isinstance(s, QByteArray):
             self.restoreState(s, 1)
         self._default_state = None
+        QTimer.singleShot(0, self._hide_stale_tabbars)
 
     def _reset_layout(self):
         for d, area in ((self.d_library, Qt.LeftDockWidgetArea), (self.d_inspector, Qt.RightDockWidgetArea),
@@ -454,6 +455,20 @@ class MainWindow(QMainWindow):
         self.tabifyDockWidget(self.d_problems, self.d_code)
         self.d_inspector.raise_()
         self.d_code.raise_()
+        QTimer.singleShot(0, self._hide_stale_tabbars)
+
+    def _hide_stale_tabbars(self):
+        """Qt can leave tab bars from earlier dock groupings visible (ghost tabs). A live bar sits
+        directly under the visible dock of its group; hide any other main-window tab bar."""
+        docks = [d for d in self.findChildren(QDockWidget) if d.isVisible() and not d.isFloating()]
+        for tb in self.findChildren(QTabBar):
+            if tb.parent() is not self or not tb.isVisible():
+                continue
+            g = tb.geometry()
+            live = any(abs(d.geometry().bottom() - g.top()) <= 4 and d.geometry().left() <= g.center().x()
+                       <= d.geometry().right() for d in docks)
+            if not live:
+                tb.hide()
 
     def _apply_settings(self):
         mins = int(self.settings.value("autosave_min", 2) or 0)

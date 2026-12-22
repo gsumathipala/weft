@@ -4,6 +4,8 @@ Weft is a native desktop IDE (PySide6/Qt 6) for designing Nextflow DSL2 pipeline
 nf-core-style pipeline code, then lints, stub-tests and runs it with live per-node progress. It works
 offline. Its optional AI helper talks only to a model on this machine or the local network.
 
+![Weft after a stub test of the bacterial-isolate example: every node shows its task count, SPAdes is open in the Inspector, and the Tasks table lists all 15 tasks](screenshots/weft-main.png)
+
 ## Install
 
 One Debian package holds everything: the app, the user manual, the tutorial, the six example pipelines,
@@ -36,6 +38,8 @@ Singularity/Apptainer or Conda to run real tools. Nextflow is not in Ubuntu's ar
 - `man weft` once the package is installed; installed copies are in `/usr/share/doc/weft/`
 
 Both open in Weft's own viewer (contents, Ctrl+F search, links between them) and work offline.
+
+![The tutorial in Weft's built-in documentation viewer](screenshots/weft-tutorial.png)
 
 ## Using it
 
